@@ -107,6 +107,18 @@ If you just need to generate the EPUB:
 make output/book.epub
 ```
 
+### Run the Chapter 5 examples
+
+The book includes the Go and Elixir files in [examples/](examples/) directly.
+To run all four programs and compare each pair of drawings byte for byte:
+
+```bash
+nix develop .#examples --command make examples
+```
+
+The drawings are in `output/go/` and `output/elixir/`. If Go and Elixir are
+already installed, run `make examples` directly. Neither is needed to build the book.
+
 ### Update gems
 
 Gems are pinned in `Gemfile.lock`, and the Nix build reads them from `gemset.nix`. After changing `Gemfile` or `Gemfile.lock` (including Dependabot bumps), regenerate it inside the dev shell and commit the result:

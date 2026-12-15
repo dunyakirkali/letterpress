@@ -77,6 +77,12 @@
           gems = gems;
         };
 
+        devShells.examples = pkgs.mkShell {
+          packages = with pkgs; [ gnumake go beamPackages.elixir ];
+          # Let the pinned Go find its own toolchain, not a host version.
+          shellHook = "unset GOROOT";
+        };
+
         devShells.default = pkgs.mkShell {
           packages = runtimeInputs ++ (with pkgs; [ bundix ]);
           DIAGRAM_PLANTUML_CLASSPATH = "${pkgs.plantuml}/lib/plantuml.jar";
