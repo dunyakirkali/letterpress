@@ -5,6 +5,10 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   words:
@@ -47,10 +51,20 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
       - name: Regenerate gemset.nix
-        run: nix develop --command make gemset
+        run: |
+          nix develop .#gemset --command make gemset
+          git diff --exit-code -- Gemfile.lock
+      - name: Save the regenerated gemset for Dependabot
+        if: github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/bundler/')
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependabot-gemset
+          path: gemset.nix
+          if-no-files-found: error
+          retention-days: 1
       - name: Check gemset.nix is up to date
         run: |
-          git diff --exit-code Gemfile.lock gemset.nix || {
-            echo "::error::gemset.nix is out of date. Run 'make gemset' in the Nix dev shell and commit the result."
+          git diff --exit-code -- gemset.nix || {
+            echo "::error::gemset.nix is out of date. Run 'nix develop .#gemset --command make gemset' and commit the result."
             exit 1
           }
