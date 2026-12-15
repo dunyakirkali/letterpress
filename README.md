@@ -1,79 +1,72 @@
-# letterpress
+# Letterpress
 
-![CI](https://github.com/dunyakirkali/letterpress/actions/workflows/continuous_integration.yaml/badge.svg)
-![CD](https://github.com/dunyakirkali/letterpress/actions/workflows/continuous_delivery.yaml/badge.svg)
+Write a technical book in AsciiDoc and publish it as **PDF and EPUB** from the same manuscript.
+Letterpress is a GitHub template with built-in support for diagrams, LaTeX equations and syntax-highlighted code.
 
-Gutenberg the 💩 out of it!
+[![Use this template](.github/use-template.svg)](https://github.com/dunyakirkali/letterpress/generate)
 
-<img src="figures/gutenberg.jpg" width=530>
+**Download the sample book:** [PDF · 30 pages](https://github.com/dunyakirkali/letterpress/releases/download/v0.3.0/book.pdf) · [EPUB](https://github.com/dunyakirkali/letterpress/releases/download/v0.3.0/book.epub) · [v0.3.0 release notes](https://github.com/dunyakirkali/letterpress/releases/tag/v0.3.0)
 
-Letterpress is a project aimed at simplifying the self-publishing process for books. It provides a ready-to-use template based on AsciiDoctor, catering to authors who need robust support for diagramming, coding examples, and mathematical formulas.
+[![Three pages from the sample PDF: a mountain photograph, a fractal diagram and a Mandelbrot equation with Elixir code](.github/book-preview.jpg)](https://github.com/dunyakirkali/letterpress/releases/download/v0.3.0/book.pdf)
 
-## Contributing
+## Quick start
 
-Contributions to Letterpress are welcome! If you have suggestions, improvements, or bug fixes, please fork the repository and submit a pull request.
+1. [Create a repository from this template](https://github.com/dunyakirkali/letterpress/generate).
+2. In your copy of [book.adoc](book.adoc), replace the title, author, publisher and copyright.
+3. In [source/body.adoc](source/body.adoc), keep only `include::chapter1.adoc[]`.
+4. Replace [source/chapter1.adoc](source/chapter1.adoc) with your first chapter. Start with a level-two heading:
 
-## Tools
+   ```asciidoc
+   == The first trail
 
-This Project makes use of the following tools:
+   The path starts at the edge of the forest.
+   ```
 
-- [Nix](https://nixos.org/) (flakes) for reproducible builds and dev environments
-- [GNU Make](https://www.gnu.org/software/make/)
-- [Asciidoctor](https://asciidoctor.org/)
+**Build on GitHub** without installing anything. Commit your edits, then choose
+**Actions → Continuous Delivery → Run workflow** in your repository.
+When the run finishes, download the `pdf` and `epub` artifacts. Manual runs never publish a release.
 
-## Batteries included
-
-Everything you need to get started is included in the package
-
-- Nix flake: Reproducible toolchain for local dev and CI/CD
-- Devcontainers: Allows you to build your book locally
-- GitHub Workflows: Allows you to build your book on GitHub CI
-
-## Bring your own
-
-- Content
-- Images
-- Optional cover images:
-  - `backgrounds/cover.png` — front cover for PDF and EPUB
-  - `backgrounds/back-cover.png` — back cover for PDF only
-
-Run `make` after adding, replacing or removing either file. No edits to
-`book.adoc` are needed. For `nix build` and CI, make sure Git tracks the images.
-
-## Development environment
-
-Letterpress ships a [Nix flake](flake.nix) that pins the entire toolchain
-(Asciidoctor, asciidoctor-pdf/epub3/diagram/mathematical, PlantUML, Mermaid,
-Graphviz, a JRE, Vale and EPUBCheck). This is the same environment used in CI, so builds
-are reproducible everywhere.
-
-### Enter the dev shell
+**Or build locally** with [Nix](https://nixos.org/download/) and flakes enabled.
+From the root of your cloned repository, run:
 
 ```bash
-nix develop
+nix build
 ```
 
-This drops you into a shell with every tool on `PATH`, so all the `make`
-commands below just work. If you use [direnv](https://direnv.net/), run
-`direnv allow` once and the environment loads automatically.
+Open `result/book.pdf` or `result/book.epub`. Nix only sees files tracked by Git,
+so add new chapters and images to Git before building.
 
-### Build the book with Nix
+## Structure
 
-You can build the book directly, without entering a shell, and get a `result`
-symlink containing `book.pdf` and `book.epub`:
+[book.adoc](book.adoc) assembles the book in three parts:
 
-```bash
-nix build            # builds both PDF and EPUB into ./result
-ls result/
+| File | What to edit |
+| --- | --- |
+| [source/front_matter.adoc](source/front_matter.adoc) | Colophon, dedication and preface |
+| [source/body.adoc](source/body.adoc) | Chapter order |
+| [source/back_matter.adoc](source/back_matter.adoc) | Author biography and index |
+
+To add a chapter, create `source/forests.adoc` with a heading such as `== Forests`.
+Add this line to `source/body.adoc` where the chapter should appear:
+
+```asciidoc
+include::forests.adoc[]
 ```
 
-Under the hood this runs the same `make` targets described below inside the
-pinned environment.
+For working examples, see [PlantUML and Mermaid diagrams](source/chapter3.adoc),
+[LaTeX equations](source/chapter4.adoc) and [code listings](source/chapter5.adoc).
+
+### Images and covers
+
+Put illustrations in [figures/](figures/) and refer to them by filename, for example
+`image::mountains.jpg[Mountains]`. Both covers are optional:
+
+- `backgrounds/cover.png` — front cover for PDF and EPUB
+- `backgrounds/back-cover.png` — back cover for PDF only
+
+Rebuild after adding, replacing or removing a cover. No edits to `book.adoc` are needed.
 
 ## Publish on GitHub
-
-To preview a draft, go to **Actions → Continuous Delivery → Run workflow**.
-Download the `pdf` and `epub` artifacts from the run. Manual runs never publish a release.
 
 To publish, push a new tag in the form `vMAJOR.MINOR.PATCH` (for example,
 `v1.2.3`) on the commit you want to release. Continuous Delivery builds the
@@ -81,31 +74,35 @@ tagged book and runs EPUBCheck. If both succeed, it creates a GitHub Release
 with generated notes, `book.pdf` and `book.epub`. Branch pushes and prerelease
 tags such as `v1.2.3-rc.1` don't publish.
 
+## Development environment
+
+The [Nix flake](flake.nix) pins Asciidoctor, the diagram and math renderers,
+Vale and EPUBCheck. To use the same tools as CI, run:
+
+```bash
+nix develop
+```
+
+If you use [direnv](https://direnv.net/), review [.envrc](.envrc) and run
+`direnv allow` to load the shell automatically. The included
+[Dev Container](.devcontainer/devcontainer.json) also provides Nix.
+
 ## Commands
 
-The `make` commands below assume the toolchain is available. The easiest way to
-get it is the Nix dev shell (`nix develop`); alternatively install the tools
-yourself.
+Run these commands in the dev shell. Unlike `nix build`, Make writes to `output/`.
 
-### Generate
+| Command | Result |
+| --- | --- |
+| `make` | Build both formats |
+| `make output/book.pdf` | Build only the PDF |
+| `make output/book.epub` | Build only the EPUB |
+| `make epubcheck` | Build the EPUB if needed and validate it with [EPUBCheck](https://www.w3.org/publishing/epubcheck/) |
+| `make count` | Count words per source file, including markup and code in the AsciiDoc files |
+| `make lint` | Check prose with [Vale](https://vale.sh/) |
+| `make clean` | Remove `output/` |
 
-In order to generate the PDF and the EPUB versions of the book you can just run:
-
-```bash
-make
-```
-
-If you just need to generate the PDF:
-
-```bash
-make output/book.pdf
-```
-
-If you just need to generate the EPUB:
-
-```bash
-make output/book.epub
-```
+Vale uses the [bundled styles](.github/styles/) without `vale sync`. Only errors fail the check.
+To see warnings too, run `vale --minAlertLevel=warning source/`.
 
 ### Run the Chapter 5 examples
 
@@ -138,48 +135,12 @@ doesn't need that approval.
 For PRs opened before this workflow was added, ask Dependabot to rebase
 before retrying. Other dependency changes need the manual command above.
 
-### Count
+## Contributing
 
-```bash
-make count
-```
+[Open an issue](https://github.com/dunyakirkali/letterpress/issues) or submit a pull request.
+For changes to the sample book, run `make lint`, `make` and `make epubcheck` before submitting.
 
-### Validate EPUB
+[![CI](https://github.com/dunyakirkali/letterpress/actions/workflows/continuous_integration.yaml/badge.svg)](https://github.com/dunyakirkali/letterpress/actions/workflows/continuous_integration.yaml)
+[![CD](https://github.com/dunyakirkali/letterpress/actions/workflows/continuous_delivery.yaml/badge.svg)](https://github.com/dunyakirkali/letterpress/actions/workflows/continuous_delivery.yaml)
 
-Letterpress can validate the generated EPUB with [EPUBCheck](https://www.w3.org/publishing/epubcheck/). EPUBCheck is provided by the Nix dev shell (or install it yourself), then run:
-
-```bash
-make epubcheck
-```
-
-This builds the EPUB (if needed) and then validates it.
-
-### Clean
-
-In order to remove the generated files you can run:
-
-```bash
-make clean
-```
-
-### Linting
-
-Letterpress comes with [vale](https://vale.sh/). Vale is provided by the Nix dev shell (or install it yourself), then run:
-
-```bash
-make lint
-```
-
-The style rules (Google, proselint, write-good, Readability) are committed under `.github/styles`, so no `vale sync` is needed. Only errors fail the lint. To see the softer warnings and suggestions, run `vale --minAlertLevel=warning source/`.
-
-## Structure
-
-The entry point of the book is [book.adoc](book.adoc).
-
-The [book.adoc](book.adoc) consists of 3 sections:
-
-- The [front matter](source/front_matter.adoc)
-- The [body](source/body.adoc)
-- The [back matter](source/back_matter.adoc)
-
-The [body](source/body.adoc) is where you should place the main content of your book.
+[Gutenberg the 💩 out of it!](figures/gutenberg.jpg)
