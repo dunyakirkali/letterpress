@@ -70,6 +70,17 @@ ls result/
 Under the hood this runs the same `make` targets described below inside the
 pinned environment.
 
+## Publish on GitHub
+
+To preview a draft, go to **Actions → Continuous Delivery → Run workflow**.
+Download the `pdf` and `epub` artifacts from the run. Manual runs never publish a release.
+
+To publish, push a new tag in the form `vMAJOR.MINOR.PATCH` (for example,
+`v1.2.3`) on the commit you want to release. Continuous Delivery builds the
+tagged book and runs EPUBCheck. If both succeed, it creates a GitHub Release
+with generated notes, `book.pdf` and `book.epub`. Branch pushes and prerelease
+tags such as `v1.2.3-rc.1` don't publish.
+
 ## Commands
 
 The `make` commands below assume the toolchain is available. The easiest way to

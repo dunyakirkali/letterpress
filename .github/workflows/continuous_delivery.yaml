@@ -2,6 +2,12 @@ name: Continuous Delivery
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -13,13 +19,32 @@ jobs:
         uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
       - name: Build book (PDF + EPUB)
         run: nix build .#book -L
+      - name: Validate EPUB
+        run: nix develop --command epubcheck result/book.epub
       - name: Archive PDF
         uses: actions/upload-artifact@v7
         with:
           name: pdf
           path: result/book.pdf
+          if-no-files-found: error
       - name: Archive EPUB
         uses: actions/upload-artifact@v7
         with:
           name: epub
           path: result/book.epub
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.event.created
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+      - name: Publish book
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" pdf/book.pdf epub/book.epub \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
