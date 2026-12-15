@@ -4,11 +4,12 @@ SHELL := bash
 
 ASCIIDOC_FILES := book.adoc $(wildcard $(SOURCE_FOLDER)/*.adoc)
 
+EXAMPLES := $(wildcard examples/*/main.go examples/*/main.exs)
 FIGURES := $(filter-out figures/stem-%.png,$(wildcard figures/*))
 FRONT_COVER := $(wildcard backgrounds/cover.png)
 BACK_COVER := $(wildcard backgrounds/back-cover.png)
 # Track the directory so removing a cover also triggers a rebuild.
-BOOK_INPUTS := $(ASCIIDOC_FILES) $(FIGURES) $(wildcard backgrounds) $(FRONT_COVER) Makefile
+BOOK_INPUTS := $(ASCIIDOC_FILES) $(EXAMPLES) $(FIGURES) $(wildcard backgrounds) $(FRONT_COVER) Makefile
 
 PDF_NAME := book.pdf
 PDF_PATH := output/$(PDF_NAME)
@@ -25,7 +26,7 @@ ASCIIDOC_FLAGS := \
   $(if $(FRONT_COVER),-a front-cover-image=$(FRONT_COVER)) \
   $(EXTRA_ASCIIDOC_FLAGS)
 
-.PHONY: all count clean lint epubcheck gemset
+.PHONY: all examples count clean lint epubcheck gemset
 
 all: $(PDF_PATH) $(EPUB_PATH)
 
@@ -34,6 +35,15 @@ $(PDF_PATH): $(BOOK_INPUTS) $(BACK_COVER) | output
 
 $(EPUB_PATH): $(BOOK_INPUTS) | output
 	asciidoctor-epub3 book.adoc $(ASCIIDOC_FLAGS) -o $@
+
+examples: | output
+	mkdir -p output/{elixir,go}
+	cd output/elixir && elixir ../../examples/mandelbrot/main.exs
+	cd output/elixir && elixir ../../examples/sierpinski/main.exs
+	cd output/go && go run ../../examples/mandelbrot/main.go
+	cd output/go && go run ../../examples/sierpinski/main.go
+	cmp output/{elixir,go}/mandelbrot.pgm
+	cmp output/{elixir,go}/sierpinski.svg
 
 count:
 	@dir="$(SOURCE_FOLDER)"; \

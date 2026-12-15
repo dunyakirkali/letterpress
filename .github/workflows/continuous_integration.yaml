@@ -36,6 +36,9 @@ jobs:
         run: nix build .#book -L
       - name: Validate EPUB
         run: nix develop --command epubcheck result/book.epub
+      - name: Compare Chapter 5 drawings
+        if: hashFiles('examples/*/main.*') != ''
+        run: nix develop .#examples --command make examples
   gemset:
     runs-on: ubuntu-latest
     steps:
