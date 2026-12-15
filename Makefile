@@ -4,7 +4,11 @@ SHELL := bash
 
 ASCIIDOC_FILES := book.adoc $(wildcard $(SOURCE_FOLDER)/*.adoc)
 
-FIGURES := $(wildcard figures/*)
+FIGURES := $(filter-out figures/stem-%.png,$(wildcard figures/*))
+FRONT_COVER := $(wildcard backgrounds/cover.png)
+BACK_COVER := $(wildcard backgrounds/back-cover.png)
+# Track the directory so removing a cover also triggers a rebuild.
+BOOK_INPUTS := $(ASCIIDOC_FILES) $(FIGURES) $(wildcard backgrounds) $(FRONT_COVER) Makefile
 
 PDF_NAME := book.pdf
 PDF_PATH := output/$(PDF_NAME)
@@ -18,16 +22,17 @@ ASCIIDOC_FLAGS := \
   -r asciidoctor-diagram \
   -r asciidoctor-mathematical \
   --failure-level ERROR \
+  $(if $(FRONT_COVER),-a front-cover-image=$(FRONT_COVER)) \
   $(EXTRA_ASCIIDOC_FLAGS)
 
 .PHONY: all count clean lint epubcheck gemset
 
 all: $(PDF_PATH) $(EPUB_PATH)
 
-$(PDF_PATH): $(ASCIIDOC_FILES) $(FIGURES) Makefile | output
-	asciidoctor-pdf book.adoc $(ASCIIDOC_FLAGS) -o $@
+$(PDF_PATH): $(BOOK_INPUTS) $(BACK_COVER) | output
+	asciidoctor-pdf book.adoc $(ASCIIDOC_FLAGS) $(if $(BACK_COVER),-a back-cover-image=$(BACK_COVER)) -o $@
 
-$(EPUB_PATH): $(ASCIIDOC_FILES) $(FIGURES) Makefile | output
+$(EPUB_PATH): $(BOOK_INPUTS) | output
 	asciidoctor-epub3 book.adoc $(ASCIIDOC_FLAGS) -o $@
 
 count:

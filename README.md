@@ -33,7 +33,12 @@ Everything you need to get started is included in the package
 
 - Content
 - Images
-- Cover images: `backgrounds/cover.png` and `backgrounds/back-cover.png` (referenced from [book.adoc](book.adoc); the build works without them, but the book has no cover)
+- Optional cover images:
+  - `backgrounds/cover.png` — front cover for PDF and EPUB
+  - `backgrounds/back-cover.png` — back cover for PDF only
+
+Run `make` after adding, replacing or removing either file. No edits to
+`book.adoc` are needed. For `nix build` and CI, make sure Git tracks the images.
 
 ## Development environment
 
