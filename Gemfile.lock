@@ -30,6 +30,7 @@ GEM
       treetop (~> 1.6.0)
       ttfunk (~> 1.7.0)
     asciimath (2.0.6)
+    base64 (0.3.0)
     coderay (1.1.3)
     concurrent-ruby (1.3.8)
     css_parser (1.22.0)
@@ -106,6 +107,7 @@ DEPENDENCIES
   asciidoctor-epub3
   asciidoctor-mathematical
   asciidoctor-pdf
+  base64
   coderay
   pygments.rb
   rouge

@@ -2,7 +2,7 @@ SOURCE_FOLDER := source
 
 SHELL := bash
 
-ASCIIDOC_FILES := $(wildcard $(SOURCE_FOLDER)/*.adoc)
+ASCIIDOC_FILES := book.adoc $(wildcard $(SOURCE_FOLDER)/*.adoc)
 
 FIGURES := $(wildcard figures/*)
 

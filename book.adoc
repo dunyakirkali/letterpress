@@ -5,6 +5,7 @@ Alexandra Thompson <name.lastname@foo.bar>
 :copyright: © 2025 Alexandra Thompson, CC BY-NC
 :listing-caption: Listing
 :source-highlighter: rouge
+:stem: latexmath
 :toc:
 :toclevels: 2
 :doctype: book
