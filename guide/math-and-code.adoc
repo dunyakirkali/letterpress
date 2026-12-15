@@ -1,0 +1,42 @@
+== Mathematics and code
+
+=== Count the triangles
+
+On the ridge, sketch a triangle. Join the midpoints of its sides and remove the middle triangle.
+Repeat for each of the three remaining triangles.
+How many triangles remain after five rounds?
+
+The book header sets `:stem: latexmath`.
+Place the formula between two lines of four plus signs:
+
+[source,asciidoc]
+----
+include::examples/triangles.adoc[]
+----
+
+include::examples/triangles.adoc[]
+
+=== Print the program you run
+
+The Go and Elixir examples in this repository draw those 243 triangles.
+To print a program in a chapter under `source/`, use a source block and include the file.
+The path starts at the chapter, so `..` takes you back to the repository root.
+
+[source,asciidoc]
+-----
+[source%unbreakable,go]
+----
+\include::../examples/sierpinski/main.go[]
+----
+-----
+
+[source%unbreakable,go]
+----
+include::../examples/sierpinski/main.go[]
+----
+
+The `%unbreakable` option asks the PDF converter to keep this short program on one page.
+The three recursive calls draw the top, left and right corners.
+Run `nix develop .#examples --command make examples` from the repository root.
+Open `output/go/sierpinski.svg` in a browser.
+The check compares the drawing with the Elixir version byte for byte.

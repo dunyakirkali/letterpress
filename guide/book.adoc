@@ -1,0 +1,23 @@
+= Writing Books with Letterpress
+Letterpress contributors
+:doctype: book
+:reproducible:
+:toc:
+:toclevels: 2
+:sectnums:
+:source-highlighter: rouge
+:stem: latexmath
+:imagesdir: figures
+:icons: font
+
+include::first-book.adoc[]
+
+include::structure.adoc[]
+
+include::illustrations.adoc[]
+
+include::math-and-code.adoc[]
+
+include::style.adoc[]
+
+include::publish.adoc[]

@@ -1,0 +1,36 @@
+== Style your book
+
+=== Make a second proof
+
+A narrow line can make prose easier to follow and a program harder to read.
+Compare two layouts of the same chapter before you pick a style.
+
+[source,shell]
+----
+make output/book.pdf
+make PDF_NAME=pocket.pdf output/pocket.pdf \
+  EXTRA_ASCIIDOC_FLAGS="-a pdf-theme=default-sans -a pdf-page-size=A5"
+----
+
+Open `output/book.pdf` and `output/pocket.pdf` side by side.
+Look at the longest heading, the table and the widest line of code.
+The second command changes only this proof, not the settings for your next release.
+Use a new output name when you change the flags. Make tracks files, not command history.
+
+=== Draw attention without choosing a color
+
+In an EPUB, the reader can change the type size and background.
+Use a named block to signal why a passage matters instead of relying on a particular color.
+
+[source,asciidoc]
+----
+include::examples/tip.adoc[]
+----
+
+include::examples/tip.adoc[]
+
+=== Add artwork
+
+Save the front cover as `backgrounds/cover.png` and the optional PDF back cover as `backgrounds/back-cover.png`.
+Run `make` again. Check both ends of the PDF and the first screen of the EPUB.
+Your covers belong to your book, not to this manual.

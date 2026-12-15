@@ -59,10 +59,11 @@
           nativeBuildInputs = runtimeInputs;
           DIAGRAM_PLANTUML_CLASSPATH = "${pkgs.plantuml}/lib/plantuml.jar";
           PUPPETEER_EXECUTABLE_PATH = mermaidBrowserExecutable;
+          makeTarget = "all";
           # asciidoctor-diagram caches into $HOME
           buildPhase = ''
             export HOME=$TMPDIR
-            make all EXTRA_ASCIIDOC_FLAGS="-a mermaid-puppeteer-config=${mermaidPuppeteerConfig}"
+            make "$makeTarget" EXTRA_ASCIIDOC_FLAGS="-a mermaid-puppeteer-config=${mermaidPuppeteerConfig}"
           '';
           installPhase = ''
             mkdir -p $out
@@ -74,6 +75,10 @@
         packages = {
           default = book;
           book = book;
+          guide = book.overrideAttrs {
+            pname = "letterpress-guide";
+            makeTarget = "guide";
+          };
           gems = gems;
         };
 
@@ -95,6 +100,7 @@
           shellHook = ''
             echo "letterpress dev shell"
             echo "  make            build PDF + EPUB"
+            echo "  make guide      build and validate the manual"
             echo "  make output/book.pdf"
             echo "  make output/book.epub"
             echo "  make lint       run vale"

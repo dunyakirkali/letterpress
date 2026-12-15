@@ -1,0 +1,7 @@
+[cols="2,1,1",options="header"]
+|===
+|Route |Distance |Climb
+
+|Ridge |4 km |300 m
+|Stream |2 km |50 m
+|===
