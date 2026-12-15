@@ -77,6 +77,11 @@
           gems = gems;
         };
 
+        # Regeneration must work even when the locked gems don't build yet.
+        devShells.gemset = pkgs.mkShell {
+          packages = with pkgs; [ gnumake bundix ];
+        };
+
         devShells.examples = pkgs.mkShell {
           packages = with pkgs; [ gnumake go beamPackages.elixir ];
           # Let the pinned Go find its own toolchain, not a host version.
