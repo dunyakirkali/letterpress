@@ -1,6 +1,7 @@
 .DS_Store
 .vscode
 output/
+figures/stem-*.png
 result
 result-*
 .direnv/
