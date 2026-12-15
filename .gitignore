@@ -2,6 +2,7 @@
 .vscode
 output/
 figures/stem-*.png
+guide/figures/stem-*.png
 result
 result-*
 .direnv/

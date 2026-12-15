@@ -1,0 +1,41 @@
+== Your first book
+
+Imagine a pocket guide to a walk in the hills.
+By the end of this chapter, you can open the first page on a phone or print it from a PDF.
+
+. https://github.com/dunyakirkali/letterpress/generate[Create a repository from the Letterpress template].
+. In the root file `book.adoc`, replace `= Title` with `= Field Notes`.
+Change the author, publisher and copyright. Keep the blank line after the header.
+. For this first draft, remove the lines that include the front and back matter.
+Keep the line that includes `source/body.adoc`.
+. In `source/body.adoc`, keep only the line that includes `chapter1.adoc`.
+. Replace the contents of `source/chapter1.adoc` with this passage:
+
+[source,asciidoc]
+----
+include::examples/trail.adoc[]
+----
+
+Commit your edits. On GitHub, open the repository and choose *Actions*, select *Continuous Delivery* and choose *Run workflow*.
+Download the PDF and EPUB artifacts from the completed run and open the files inside.
+Look for _The branching trail_ in the contents of both books.
+
+Here is the same file rendered as a section of this guide.
+
+include::examples/trail.adoc[leveloffset=+1]
+
+=== Build on your computer
+
+If you have Nix with flakes enabled, run `nix build` in the root of your copy.
+Open `result/book.pdf` and `result/book.epub`.
+For quick edits, enter the development shell and build just the PDF:
+
+[source,shell]
+----
+nix develop
+make output/book.pdf
+----
+
+The remaining Make commands assume this shell.
+Make writes to `output/`, not `result/`.
+Run `make guide` to rebuild the manual you are reading, independently of your manuscript.

@@ -1,0 +1,32 @@
+== Publish your book
+
+=== Check the draft
+
+[source,shell]
+----
+make count
+make lint
+make
+make epubcheck
+----
+
+The word count includes markup. Vale checks the prose in `source/`.
+The last command checks the structure of the EPUB, not whether the map points the right way.
+Open the files yourself. Follow a link, enlarge the text and check the diagram labels.
+
+=== Share a proof
+
+Commit the chapters, figures and covers together.
+Run *Continuous Delivery* manually on GitHub and check the two artifacts.
+If a figure appears locally but not in the proof, check that Git tracks the file and that its name matches the capitalization in the chapter.
+
+=== Publish an edition
+
+Choose the exact commit you reviewed and push a new version tag such as `v1.0.0`.
+Use three numbers separated by dots.
+The workflow builds the tagged manuscript and validates its EPUB before publishing `book.pdf` and `book.epub` on GitHub Releases.
+A manual run or a tag such as `v1.0.0-rc.1` does not publish a release.
+
+Download both files from the release page.
+Look for the first chapter, follow the link back to the oak and check both routes in the diagram.
+That final check uses the files your readers actually receive.

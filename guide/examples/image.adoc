@@ -1,0 +1,2 @@
+.The first fork
+image::fork.svg[Two paths split around an oak tree,width=240]

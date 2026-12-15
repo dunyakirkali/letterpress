@@ -23,18 +23,25 @@ ASCIIDOC_FLAGS := \
   -r asciidoctor-diagram \
   -r asciidoctor-mathematical \
   --failure-level ERROR \
-  $(if $(FRONT_COVER),-a front-cover-image=$(FRONT_COVER)) \
   $(EXTRA_ASCIIDOC_FLAGS)
 
-.PHONY: all examples count clean lint epubcheck gemset
+BOOK_FLAGS := $(ASCIIDOC_FLAGS) $(if $(FRONT_COVER),-a front-cover-image=$(FRONT_COVER))
+
+.PHONY: all guide examples count clean lint epubcheck gemset
 
 all: $(PDF_PATH) $(EPUB_PATH)
 
 $(PDF_PATH): $(BOOK_INPUTS) $(BACK_COVER) | output
-	asciidoctor-pdf book.adoc $(ASCIIDOC_FLAGS) $(if $(BACK_COVER),-a back-cover-image=$(BACK_COVER)) -o $@
+	asciidoctor-pdf book.adoc $(BOOK_FLAGS) $(if $(BACK_COVER),-a back-cover-image=$(BACK_COVER)) -o $@
 
 $(EPUB_PATH): $(BOOK_INPUTS) | output
-	asciidoctor-epub3 book.adoc $(ASCIIDOC_FLAGS) -o $@
+	asciidoctor-epub3 book.adoc $(BOOK_FLAGS) -o $@
+
+guide: | output
+	asciidoctor-pdf guide/book.adoc $(ASCIIDOC_FLAGS) -o output/guide.pdf
+	asciidoctor-epub3 guide/book.adoc $(ASCIIDOC_FLAGS) -o output/guide.epub
+	epubcheck output/guide.epub
+	ruby guide/check.rb output/guide.epub
 
 examples: | output
 	mkdir -p output/{elixir,go}

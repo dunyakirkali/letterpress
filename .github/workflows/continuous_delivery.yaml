@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+# A book created from this template should not publish the Letterpress manual.
+env:
+  PUBLISH_GUIDE: ${{ github.repository == 'dunyakirkali/letterpress' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,6 +25,16 @@ jobs:
         run: nix build .#book -L
       - name: Validate EPUB
         run: nix develop --command epubcheck result/book.epub
+      - name: Build and validate the Letterpress manual
+        if: env.PUBLISH_GUIDE == 'true'
+        run: nix build .#guide --out-link result-guide -L
+      - name: Archive the manual
+        if: env.PUBLISH_GUIDE == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: guide
+          path: result-guide/guide.*
+          if-no-files-found: error
       - name: Archive PDF
         uses: actions/upload-artifact@v7
         with:
@@ -46,5 +60,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" pdf/book.pdf epub/book.epub \
+          files=(pdf/book.pdf epub/book.epub)
+          if [[ "$PUBLISH_GUIDE" == true ]]; then
+            files+=(guide/guide.pdf guide/guide.epub)
+          fi
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

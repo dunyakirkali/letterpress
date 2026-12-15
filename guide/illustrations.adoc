@@ -1,0 +1,62 @@
+== Images, tables and diagrams
+
+=== Show the fork
+
+Put artwork in `figures/`. Copy `guide/figures/fork.svg` there to try this example.
+The line starting with a dot is the caption. The text inside the brackets describes the image.
+
+[source,asciidoc]
+----
+include::examples/image.adoc[]
+----
+
+include::examples/image.adoc[]
+
+=== Compare the routes
+
+Use a table when readers need to compare numbers rather than follow a path.
+
+[source,asciidoc]
+----
+include::examples/routes.adoc[]
+----
+
+include::examples/routes.adoc[]
+
+ifdef::backend-pdf[]
+<<<
+endif::[]
+
+=== Draw a decision
+
+Use Mermaid to show where each choice leads.
+Give each diagram a distinct name so that one image cannot replace another.
+
+[source,asciidoc]
+-----
+include::examples/fork.adoc[]
+-----
+
+include::examples/fork.adoc[]
+
+Change `Stream` to `Waterfall` in `guide/examples/fork.adoc` and run `make guide`.
+Both the listing and the diagram change because this chapter includes the same file twice.
+
+=== Show the source and the result
+
+Here is how this chapter does it.
+The first include sits inside a listing with five dashes so the four dashes in the diagram cannot close it.
+The second include stands alone, so the converter draws the diagram.
+
+[source,asciidoc]
+------
+[source,asciidoc]
+-----
+\include::examples/fork.adoc[]
+-----
+
+\include::examples/fork.adoc[]
+------
+
+If the diagram does not change, check that you opened the guide in `output/`.
+The files in `result/` belong to your book.

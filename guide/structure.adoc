@@ -1,0 +1,35 @@
+== Organize your manuscript
+
+A file name tells you where a chapter lives. An include tells the reader where it belongs.
+Create `source/ridge.adoc` with the heading `== The ridge` and a paragraph about the view.
+Put the following lines in `source/body.adoc`, with a blank line between them:
+
+[source,asciidoc]
+----
+\include::chapter1.adoc[]
+
+\include::ridge.adoc[]
+----
+
+Swap the two lines, run `make` and check the contents.
+You can change the order without renaming a file.
+Add new files to Git before using `nix build` or sending the book to GitHub.
+
+=== Give a passage a name
+
+A page number changes with the paper size or the reader's text settings.
+Instead, give a passage an ID and link to that ID.
+Here is a working example from this guide:
+
+[source,asciidoc]
+----
+include::examples/crossing.adoc[]
+----
+
+include::examples/crossing.adoc[]
+
+=== Before and after the walk
+
+When you need a preface, restore the front matter include in `book.adoc` and select the files you want in `source/front_matter.adoc`.
+For an author biography, do the same with `source/back_matter.adoc`.
+Replace the sample text before you publish.
