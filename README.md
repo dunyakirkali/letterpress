@@ -9,6 +9,8 @@ Letterpress is a GitHub template with built-in support for diagrams, LaTeX equat
 
 [![Three pages from the sample PDF: a mountain photograph, a fractal diagram and a Mandelbrot equation with Elixir code](.github/book-preview.jpg)](https://github.com/dunyakirkali/letterpress/releases/download/v0.3.0/book.pdf)
 
+**[Writing Books with Letterpress](guide/book.adoc)** walks you through a field guide, from the first paragraph to a published edition. [Build the manual](#build-the-manual) to see each example next to its source.
+
 ## Quick start
 
 1. [Create a repository from this template](https://github.com/dunyakirkali/letterpress/generate).
@@ -103,6 +105,29 @@ Run these commands in the dev shell. Unlike `nix build`, Make writes to `output/
 
 Vale uses the [bundled styles](.github/styles/) without `vale sync`. Only errors fail the check.
 To see warnings too, run `vale --minAlertLevel=warning source/`.
+
+### Build the manual
+
+```bash
+nix develop --command make guide
+```
+
+Open `output/guide.pdf` or `output/guide.epub`. This command validates the EPUB and
+checks the examples without changing your book or using its covers. For an isolated build, run
+`nix build .#guide --out-link result-guide`.
+
+1. [Your first book](guide/first-book.adoc)
+2. [Organize your manuscript](guide/structure.adoc)
+3. [Images, tables and diagrams](guide/illustrations.adoc)
+4. [Mathematics and code](guide/math-and-code.adoc)
+5. [Style your book](guide/style.adoc)
+6. [Publish your book](guide/publish.adoc)
+
+To add a demonstration, put one AsciiDoc fragment in [guide/examples/](guide/examples/).
+Include it inside a source block, then include it again outside the block to
+render it. See [the diagram example](guide/illustrations.adoc).
+Letterpress releases include the manual. Repositories created from the template
+publish only their own `book.pdf` and `book.epub`.
 
 ### Run the Chapter 5 examples
 

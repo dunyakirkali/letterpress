@@ -40,6 +40,18 @@ jobs:
         run: nix build .#book -L
       - name: Validate EPUB
         run: nix develop --command epubcheck result/book.epub
+      - name: Check the Letterpress manual
+        if: github.repository == 'dunyakirkali/letterpress'
+        run: |
+          nix develop --command vale guide/*.adoc guide/examples/*.adoc
+          nix build .#guide --out-link result-guide -L
+      - name: Preview the manual
+        if: github.repository == 'dunyakirkali/letterpress' && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: guide
+          path: result-guide/guide.*
+          if-no-files-found: error
       - name: Compare Chapter 5 drawings
         if: hashFiles('examples/*/main.*') != ''
         run: nix develop .#examples --command make examples
